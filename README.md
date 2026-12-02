@@ -248,6 +248,22 @@ export AGYSYNC_CLIENT_SECRET="GOCSPX-your_client_secret"
 
 ---
 
+### 4. Local CLI-to-Desktop Import on Windows
+
+The standalone [Python importer](agysync-cli-to-app.py) imports ordinary local CLI conversations into Antigravity Desktop 2.37 using Python 3.10+ with SQLite FTS5 support. Preview from the repository directory with:
+
+```powershell
+python .\agysync-cli-to-app.py
+```
+
+Fully quit Antigravity Desktop (including its tray process) and `agy` before applying the import. Then run:
+
+```powershell
+python .\agysync-cli-to-app.py --apply
+```
+
+The importer uses `~/.gemini` by default and accepts `--gemini-dir` for a different data directory. It imports the conversation database, its annotation, and its search records locally without creating a backup. Each CLI conversation receives a deterministic Desktop ID, so reruns skip existing copies. When the project name and all normalized Windows folder paths identify a single Desktop project, the importer uses that project ID. Otherwise it keeps the CLI project assignment, or skips the conversation and reports ambiguity when several Desktop projects match.
+
 ## 7. CLI Flags Reference
 
 | Flag | Description |
@@ -265,6 +281,8 @@ export AGYSYNC_CLIENT_SECRET="GOCSPX-your_client_secret"
 ---
 
 ## 8. Quality Assurance & Automated Testing
+
+Run the Windows importer regression tests with `python -m unittest discover -s tests`.
 
 AgySync includes a comprehensive QA test suite in [`test_and_restore_history.sh`](test_and_restore_history.sh):
 
